@@ -35,25 +35,10 @@ consent in your browser — no API key, no token to paste, no environment variab
 
 ### Other agents
 
-The skills are plain `SKILL.md` files, so the open skills CLI installs them anywhere:
-
-```bash
-npx skills add mypropper/skills
-```
-
-```bash
-# pick specific skills
-npx skills add mypropper/skills --skill send-for-signature --skill signature-ready-check
-
-# target specific agents
-npx skills add mypropper/skills -a codex -a cursor
-
-# install everything, globally, no prompts
-npx skills add mypropper/skills --all -g -y
-
-# see what is in the repo without installing
-npx skills add mypropper/skills --list
-```
+The skills are plain `SKILL.md` files, so the [open skills CLI](https://github.com/vercel-labs/skills) installs them
+anywhere. Follow its install instructions and use `mypropper/skills` as the source. It can
+install every skill or only the ones you pick, target specific agents, and list what is in
+the repo without installing.
 
 That installs the instructions. To give the agent the tools as well, register Propper's
 MCP server with your host:
@@ -170,10 +155,10 @@ and carry that notice on their face.
 
 ## Other agents
 
-`npx skills add` installs to any agent the open skills CLI supports — Claude Code, Codex,
+The [open skills CLI](https://github.com/vercel-labs/skills) installs to any agent it supports — Claude Code, Codex,
 Cursor, OpenCode, Gemini CLI, GitHub Copilot, Goose, Zed, Cline, Droid, Warp, Amp,
-Continue, Kiro, Qwen Code, Roo Code and around sixty more. Run
-`npx skills add mypropper/skills` and pick, or pass `-a <agent>` to target one.
+Continue, Kiro, Qwen Code, Roo Code and around sixty more. Use `mypropper/skills` as the
+source, then pick the agents you want.
 
 Whatever the host, the skills are the same Markdown and the tools are the same MCP server.
 

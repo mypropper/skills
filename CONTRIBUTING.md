@@ -14,11 +14,8 @@ before your first contribution. `.claude/rules` symlinks to `.agents/rules` the 
 
 ## Setup
 
-You need Node 20+ and the Claude Code CLI:
-
-```bash
-npm install -g @anthropic-ai/claude-code
-```
+You need Node 20+ and the Claude Code CLI
+([install instructions](https://code.claude.com/docs/en/setup)).
 
 Nothing else. There are no dependencies to install and no lockfile.
 
