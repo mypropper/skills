@@ -259,7 +259,7 @@ for (const p of walk(ROOT).filter((f) => f.endsWith(".md") || f.endsWith(".json"
   // The stdio ban applies to what ships and what configures the server. Contributor docs
   // name PROPPER_TOKEN in order to prohibit it, so they are exempt.
   const documentsTheRule = rel(p) === "CONTRIBUTING.md" || rel(p).startsWith(".agents/");
-  if (!documentsTheRule && /PROPPER_TOKEN|npx @propper-ai\/propper-mcp/.test(raw)) {
+  if (!documentsTheRule && /PROPPER_TOKEN|npx\s+@propper-ai\/propper-mcp/.test(raw)) {
     fail(rel(p), "references the stdio transport — install must be self-serve OAuth against the hosted server");
   }
   raw.split("\n").forEach((line, i) => {
