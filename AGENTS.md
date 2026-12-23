@@ -6,13 +6,9 @@ skills through `.claude-plugin/plugin.json`; the content is identical either way
 
 ## Installing these skills
 
-```bash
-npx skills add mypropper/skills
-```
-
-The open skills CLI installs `SKILL.md` files into the right directory for around 79
-agents — pass `-a codex`, `-a cursor`, `-a opencode` and so on to target one, or `--list`
-to see what is here without installing. Claude Code and Cowork can instead install the
+The [open skills CLI](https://github.com/vercel-labs/skills) installs `SKILL.md` files into the
+right directory for around 79 agents. Follow its install instructions and use
+`mypropper/skills` as the source. Claude Code and Cowork can instead install the
 whole plugin with `/plugin marketplace add mypropper/skills`.
 
 ## What is here
