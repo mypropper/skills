@@ -35,16 +35,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
-      - name: Validate marketplace manifest
-        run: claude plugin validate . --strict
-      - name: Validate plugin manifest
-        run: claude plugin validate .claude-plugin/plugin.json --strict
-      - name: Validate skills
-        run: claude plugin validate skills --strict
-      - name: Validate contributor skills
-        run: claude plugin validate .agents/skills --strict
+      # The plugin is the whole repository, so the Claude plugin directory scans this
+      # file too and refuses a version that downloads and runs a tool. This job and the
+      # next keep their names because branch protection requires them, and run the
+      # dependency-free checks instead. Run `claude plugin validate` locally (AGENTS.md).
+      - name: Manifest fields and skill frontmatter
+        run: node scripts/check-repo.mjs
 
   discoverable:
     name: Skills discoverable by the open skills CLI
@@ -54,5 +50,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: List skills
-        run: npx --yes skills@latest add . --list
+      # Each skills/<name>/SKILL.md with a matching name and a description is what the
+      # open skills CLI lists; scripts/check-repo.mjs enforces both.
+      - name: Skill folders and frontmatter
+        run: node scripts/check-repo.mjs

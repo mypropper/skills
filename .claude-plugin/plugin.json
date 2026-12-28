@@ -1,8 +1,7 @@
 {
   "name": "propper",
   "description": "Create, sign and manage agreements in Claude: generate documents from templates, send them for e-signature, and track every agreement to completion.",
-  "version": "1.1.1",
-  "icon": "./.claude-plugin/icon.png",
+  "version": "1.1.2",
   "author": {
     "name": "PropperDocs, Inc.",
     "email": "support@propper.ai",
