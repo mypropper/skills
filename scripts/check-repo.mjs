@@ -27,6 +27,8 @@ const MAX_DESCRIPTION_CHARS = 1536;
 const walk = (dir, out = []) => {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.name === ".git" || e.name === "node_modules" || e.name === "results") continue;
+    // Images are listing assets only; no check reads them, so the walk never lists them.
+    if (/\.(png|jpe?g|gif|webp|svg)$/i.test(e.name)) continue;
     const p = join(dir, e.name);
     e.isDirectory() ? walk(p, out) : out.push(p);
   }
